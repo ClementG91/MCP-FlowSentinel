@@ -4,13 +4,16 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-02
+
 ### Security
 
 - Built with Go 1.27.4, which fixes GO-2026-6859 in `net/http` reported by govulncheck. Minimum Go version in `go.mod`, build scripts, Makefile, CONTRIBUTING and CI is now 1.27.4.
 
 ### Changed
 
-- Updated `github.com/sigstore/sigstore-go` to v1.4.0 (transient TUF, Fulcio and TSA retries, `ErrVerification` pointer-receiver fix) with its indirect dependencies, including `google.golang.org/grpc` v1.84.0 and `grpc-gateway` v2.32.0. `--update` verification behavior is unchanged.
+- Updated `github.com/sigstore/sigstore-go` to v1.4.1 (previously v1.3.0; transient TUF, Fulcio and TSA retries, `ErrVerification` pointer-receiver fix) with its indirect dependencies. `--update` verification behavior is unchanged.
+- GitHub Actions refreshed: `actions/setup-go` 7.1.0, `github/codeql-action` 4.39.5, `anchore/sbom-action` 0.24.4, `ossf/scorecard-action` 2.6.0 and `softprops/action-gh-release` 3.0.4.
 
 ### Documentation
 
@@ -123,7 +126,8 @@ All notable changes to this project are documented in this file. The format is b
 - Hardened packet parsers, filesystem operations, remote feed handling, webhook delivery, configuration validation, and update rollback behavior.
 - Reject malformed, unsupported, credential-bearing, and oversized webhook or threat-feed URLs before any outbound request.
 
-[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.0...v0.3.1
