@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.4, which fixes GO-2026-6859 in `net/http` reported by govulncheck. Minimum Go version in `go.mod`, build scripts, Makefile, CONTRIBUTING and CI is now 1.27.4.
+
 ### Changed
 
 - Updated `github.com/sigstore/sigstore-go` to v1.4.0 (transient TUF, Fulcio and TSA retries, `ErrVerification` pointer-receiver fix) with its indirect dependencies, including `google.golang.org/grpc` v1.84.0 and `grpc-gateway` v2.32.0. `--update` verification behavior is unchanged.
