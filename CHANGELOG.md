@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `github.com/modelcontextprotocol/go-sdk` to v1.9.0. A request sent before `initialize` is now refused with JSON-RPC code `-32600` instead of `0`; tool list, tool schemas and tool results are unchanged.
+- GitHub Actions refreshed: `softprops/action-gh-release` 3.0.5.
+
 ## [0.3.4] - 2026-12-02
 
 ### Security
