@@ -4,10 +4,15 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.5 and `golang.org/x/net` v0.64.0, which fix GO-2026-7051 (CPU exhaustion in IDNA processing) and GO-2026-7052 (CPU exhaustion on many trailers) in `net/http`, both reported by govulncheck as reachable. Minimum Go version in `go.mod`, build scripts, Makefile, CONTRIBUTING and CI is now 1.27.5.
+
 ### Changed
 
-- Updated `github.com/modelcontextprotocol/go-sdk` to v1.9.0. A request sent before `initialize` is now refused with JSON-RPC code `-32600` instead of `0`; tool list, tool schemas and tool results are unchanged.
-- GitHub Actions refreshed: `softprops/action-gh-release` 3.0.5.
+- Updated `github.com/modelcontextprotocol/go-sdk` to v1.9.1 (previously v1.8.0). A request sent before `initialize` is now refused with JSON-RPC code `-32600` instead of `0`; tool list, tool schemas and tool results are unchanged.
+- Updated `github.com/sigstore/sigstore-go` to v1.4.2. `--update` verification behavior is unchanged.
+- GitHub Actions refreshed: `github/codeql-action` 4.39.7 and `softprops/action-gh-release` 3.0.6.
 
 ## [0.3.4] - 2026-12-02
 
