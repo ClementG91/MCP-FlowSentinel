@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-22
+
 ### Security
 
 - Built with Go 1.27.5 and `golang.org/x/net` v0.64.0, which fix GO-2026-7051 (CPU exhaustion in IDNA processing) and GO-2026-7052 (CPU exhaustion on many trailers) in `net/http`, both reported by govulncheck as reachable. Minimum Go version in `go.mod`, build scripts, Makefile, CONTRIBUTING and CI is now 1.27.5.
@@ -136,7 +138,8 @@ All notable changes to this project are documented in this file. The format is b
 - Hardened packet parsers, filesystem operations, remote feed handling, webhook delivery, configuration validation, and update rollback behavior.
 - Reject malformed, unsupported, credential-bearing, and oversized webhook or threat-feed URLs before any outbound request.
 
-[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.1...v0.3.2
