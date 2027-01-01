@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "flowsentinel": {
+      "command": "mcp-flowsentinel"
+    }
+  }
+}
