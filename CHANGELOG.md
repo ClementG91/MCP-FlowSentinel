@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.6] - 2027-01-01
+
 ### Added
 
 - One-click MCP bundle (`mcp-flowsentinel-bundle.mcpb`) in each release, for
@@ -145,7 +147,8 @@ All notable changes to this project are documented in this file. The format is b
 - Hardened packet parsers, filesystem operations, remote feed handling, webhook delivery, configuration validation, and update rollback behavior.
 - Reject malformed, unsupported, credential-bearing, and oversized webhook or threat-feed URLs before any outbound request.
 
-[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.5...HEAD
+[Unreleased]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.6...HEAD
+[0.3.6]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/ClementG91/MCP-FlowSentinel/compare/v0.3.2...v0.3.3
