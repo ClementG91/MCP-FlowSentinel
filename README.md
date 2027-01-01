@@ -18,6 +18,8 @@ Continue.dev, Zed, Windsurf and any other MCP client that supports stdio.
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Security policy](https://img.shields.io/badge/security-policy-blue.svg)](SECURITY.md)
 
+[![FlowSentinel MCP server on Glama](https://glama.ai/mcp/servers/ClementG91/MCP-FlowSentinel/badges/score.svg)](https://glama.ai/mcp/servers/ClementG91/MCP-FlowSentinel)
+
 ## Why FlowSentinel
 
 - **Names the process.** Live captures tie each connection to the executable that owns the socket, not just to IP addresses and ports.
