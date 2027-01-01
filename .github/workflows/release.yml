@@ -201,6 +201,12 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
 
+      # One-click bundle for MCP clients, and the registry entry describing it.
+      - name: Build MCPB bundle
+        run: |
+          python3 packaging/build_mcpb.py "${GITHUB_REF_NAME}" dist "${RUNNER_TEMP}/mcpb"
+          cp -- "${RUNNER_TEMP}/mcpb/mcp-flowsentinel-bundle.mcpb" dist/
+
       - name: Generate SHA256 checksums
         working-directory: dist
         run: sha256sum -- mcp-flowsentinel-* sbom.spdx.json > SHA256SUMS.txt && cat SHA256SUMS.txt
@@ -218,6 +224,12 @@ jobs:
         run: |
           test -s "$BUNDLE_PATH"
           cp -- "$BUNDLE_PATH" dist/attestation.sigstore.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: registry-entry
+          path: ${{ runner.temp }}/mcpb/server.json
+          if-no-files-found: error
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
@@ -260,3 +272,34 @@ jobs:
             ```
 
             See [README](https://github.com/ClementG91/MCP-FlowSentinel#readme) for full documentation and MCP client configuration.
+
+  # ── MCP Registry ─────────────────────────────────────────────────────────────
+  # Runs after the release exists, because the entry points at its bundle.
+  publish-registry:
+    name: Publish to the MCP Registry
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: registry-entry
+
+      - name: Download mcp-publisher
+        env:
+          VERSION: v1.8.64
+          SHA256: 2633fc107d89f2b8ea819bf19772c8a07798680e41bd1b0813a82240d4ee9a65
+        run: |
+          curl -fsSL -o mcp-publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${SHA256}  mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+
+      - name: Publish
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
+

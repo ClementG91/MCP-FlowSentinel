@@ -57,3 +57,4 @@ coverage/
 go.work
 go.work.sum
 *.sarif
+__pycache__/

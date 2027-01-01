@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ClementG91/mcp-flowsentinel",
+  "title": "FlowSentinel",
+  "description": "Process-aware network monitoring and explainable threat detection for AI assistants.",
+  "repository": {
+    "url": "https://github.com/ClementG91/MCP-FlowSentinel",
+    "source": "github"
+  },
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "",
+      "fileSha256": "",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

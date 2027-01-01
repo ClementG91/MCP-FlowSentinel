@@ -159,7 +159,11 @@ jobs:
       - name: Check formatting
         run: test -z "$(gofmt -l .)"
       - name: Validate shell scripts
-        run: bash -n build-linux.sh build-macos.sh install.sh setup.sh
+        run: bash -n build-linux.sh build-macos.sh install.sh setup.sh packaging/mcpb/launch.sh
+      - name: Test release packaging
+        run: python3 -m unittest discover -s packaging
+      - name: Validate MCPB manifest
+        run: npx --yes @anthropic-ai/mcpb@2.1.2 validate packaging/mcpb/manifest.json
       - name: Run staticcheck
         run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
       - name: Run gosec

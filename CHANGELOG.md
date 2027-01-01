@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- One-click MCP bundle (`mcp-flowsentinel-bundle.mcpb`) in each release, for
+  Windows, Linux and macOS, covered by `SHA256SUMS.txt` and build provenance.
+- Publication to the MCP Registry as `io.github.ClementG91/mcp-flowsentinel`.
+- Sample capture `examples/sample.pcap` and a reorganized README.
+
 ## [0.3.5] - 2026-12-22
 
 ### Security
