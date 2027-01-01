@@ -1,15 +1,13 @@
 # MCP-FlowSentinel
 
-> **Ask your AI assistant: "What is making outbound connections right now — and is any of it suspicious?"**
+<img src="skills/flowsentinel/assets/logo.png" alt="FlowSentinel logo" width="96" align="right">
 
-MCP-FlowSentinel is a [Model Context Protocol](https://modelcontextprotocol.io/) server that gives **any MCP-compatible AI assistant** real-time visibility into your network traffic. It captures packets, maps every connection to the owning process, and runs 30+ detection signals — so you can ask your AI to investigate, explain, or alert on network activity in plain English.
+**Ask your AI assistant which process is talking to the network, and why it looks suspicious.**
 
-Works with **Codex, ChatGPT desktop, Claude Desktop, Cursor, Cline, Continue.dev, Zed, Windsurf**, and any other client that supports the MCP stdio transport.
-
-> **Security status:** packet parsers and scoring paths are covered by unit, race,
-> fuzz-seed, static-analysis, and vulnerability checks. The project has not yet
-> undergone a formal third-party security audit and should complement—not
-> replace—an EDR, firewall, IDS, or professional incident-response workflow.
+A local [Model Context Protocol](https://modelcontextprotocol.io/) server for
+network monitoring, PCAP analysis and behavioral threat detection. It works with
+Claude Desktop, Claude Code, Codex, ChatGPT desktop, Cursor, Cline,
+Continue.dev, Zed, Windsurf and any other MCP client that supports stdio.
 
 [![CI](https://github.com/ClementG91/MCP-FlowSentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/ClementG91/MCP-FlowSentinel/actions/workflows/ci.yml)
 [![Go version](https://img.shields.io/github/go-mod/go-version/ClementG91/MCP-FlowSentinel?logo=go)](go.mod)
@@ -22,29 +20,37 @@ Works with **Codex, ChatGPT desktop, Claude Desktop, Cursor, Cline, Continue.dev
 
 ## Why FlowSentinel
 
-- **Local-first:** packet inspection and behavioral scoring run on your machine; encrypted payloads are never decrypted.
-- **Process-aware:** flows are correlated with the executable and process that owns each socket.
-- **Explainable detection:** 30+ bounded signals expose their reasons and mapped MITRE ATT&CK techniques instead of returning an opaque verdict.
-- **MCP-native:** the official Go SDK supports MCP `2026-07-28`, negotiates older revisions, and returns native structured tool results.
-- **Defense in depth:** race tests, static analysis, vulnerability scanning, pinned CI actions, release checksums, SBOMs, and build provenance protect the delivery chain.
+- **Names the process.** Live captures tie each connection to the executable that owns the socket, not just to IP addresses and ports.
+- **Explains every score.** 30+ signals state their reasons and MITRE ATT&CK techniques instead of returning an opaque verdict.
+- **Stays on your machine.** Capture and scoring are local, and encrypted payloads are never decrypted.
+- **No Wireshark or tshark needed.** A single binary plus your system's packet capture library.
 
-## MCP protocol compatibility
+## Try it on the sample capture
 
-FlowSentinel uses the official `modelcontextprotocol/go-sdk` and supports the
-MCP `2026-07-28` specification over STDIO. This includes `server/discover`,
-per-request protocol metadata, deterministic tool discovery, JSON Schema
-2020-12 input validation, server instructions, and tool behavior annotations.
-The SDK also negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, and
-`2024-11-05` with older clients.
+Install the server ([below](#install)), download
+[`examples/sample.pcap`](examples/sample.pcap) (synthetic traffic, documentation
+IP addresses only), then ask your assistant:
 
-FlowSentinel does not expose a remote Streamable HTTP endpoint, so the new HTTP
-routing headers and OAuth requirements are intentionally outside its attack
-surface. It does not use the deprecated roots, sampling, or protocol logging
-features.
+> Analyze /path/to/sample.pcap and explain the most suspicious flows.
 
----
+With the default configuration, it reports 20 check-ins to port 4444 as
+`MEDIUM`. One of them, abridged:
 
-## What you can ask your AI
+```json
+{
+  "dst_ip": "198.51.100.23",
+  "dst_port": 4444,
+  "suspicion_score": 4.8,
+  "risk_level": "MEDIUM",
+  "suspicion_reasons": [
+    "known high-risk port 4444 (Metasploit default listener)",
+    "no reverse DNS — direct IP connection"
+  ],
+  "mitre_techniques": [{ "id": "T1583", "name": "Acquire Infrastructure" }]
+}
+```
+
+Other things to ask:
 
 ```
 "List my network interfaces."
@@ -66,6 +72,18 @@ The installers below download the latest published GitHub release and verify its
 SHA-256 checksum before replacing an existing binary. They require at least one
 entry on the [Releases page](https://github.com/ClementG91/MCP-FlowSentinel/releases).
 If no release is available yet, use [Build from source](#build-from-source).
+
+### One-click bundle
+
+Clients that support [MCP Bundles](https://github.com/modelcontextprotocol/mcpb),
+such as Claude Desktop, can install `mcp-flowsentinel-bundle.mcpb` from the
+[latest release](https://github.com/ClementG91/MCP-FlowSentinel/releases/latest):
+open the file and confirm. It covers Windows, Linux and macOS. The server is
+also listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as
+`io.github.ClementG91/mcp-flowsentinel`.
+
+The bundle does not set up packet capture: install Npcap on Windows or libpcap
+on Linux and macOS, and grant capture privileges as described below.
 
 ### Prebuilt release (no Go required)
 
@@ -291,7 +309,7 @@ chmod +x build-macos.sh && ./build-macos.sh
 ```
 
 ### Requirements
-- Go 1.27.1+
+- Go 1.27.5+
 - CGO enabled
 - libpcap dev headers (`libpcap-dev` on Debian/Ubuntu, `libpcap` via Homebrew on macOS)
 - Windows: [Npcap SDK](https://npcap.com/#download) + GCC (MinGW-w64)
@@ -300,6 +318,10 @@ chmod +x build-macos.sh && ./build-macos.sh
 
 ## Limitations and data handling
 
+- Packet parsers and scoring paths are covered by unit, race, fuzz-seed,
+  static-analysis and vulnerability checks, but the project has not undergone a
+  formal third-party security audit. It complements, and does not replace, an
+  EDR, firewall, IDS or professional incident-response workflow.
 - Encrypted TLS, SSH, QUIC, and HTTPS payloads are not decrypted. Detection uses
   observable metadata, protocol handshakes, fingerprints, timing, and process
   context.
@@ -317,6 +339,22 @@ chmod +x build-macos.sh && ./build-macos.sh
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting and deployment
 guidance.
+
+---
+
+## MCP protocol compatibility
+
+FlowSentinel uses the official `modelcontextprotocol/go-sdk` and supports the
+MCP `2026-07-28` specification over STDIO. This includes `server/discover`,
+per-request protocol metadata, deterministic tool discovery, JSON Schema
+2020-12 input validation, server instructions, and tool behavior annotations.
+The SDK also negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, and
+`2024-11-05` with older clients.
+
+FlowSentinel does not expose a remote Streamable HTTP endpoint, so the new HTTP
+routing headers and OAuth requirements are intentionally outside its attack
+surface. It does not use the deprecated roots, sampling, or protocol logging
+features.
 
 ---
 

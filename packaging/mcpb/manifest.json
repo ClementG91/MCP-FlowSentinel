@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.3",
+  "name": "mcp-flowsentinel",
+  "display_name": "FlowSentinel",
+  "version": "0.0.0",
+  "description": "Process-aware network monitoring and explainable threat detection for AI assistants.",
+  "long_description": "Ask which process is talking to the network and why it looks suspicious. Capture runs locally and encrypted payloads are never decrypted.\n\n**Requirements:** live capture needs Npcap and Administrator rights on Windows, libpcap and raw-socket access on Linux, and access to /dev/bpf* on macOS.",
+  "author": { "name": "ClementG91", "url": "https://github.com/ClementG91" },
+  "repository": { "type": "git", "url": "https://github.com/ClementG91/MCP-FlowSentinel" },
+  "homepage": "https://github.com/ClementG91/MCP-FlowSentinel",
+  "support": "https://github.com/ClementG91/MCP-FlowSentinel/issues",
+  "license": "MIT",
+  "keywords": ["network", "security", "pcap", "monitoring", "threat-detection"],
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/launch.sh",
+    "mcp_config": {
+      "command": "/bin/sh",
+      "args": ["${__dirname}/server/launch.sh"],
+      "platform_overrides": {
+        "win32": {
+          "command": "${__dirname}/server/mcp-flowsentinel-windows-amd64.exe",
+          "args": []
+        }
+      }
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "linux", "win32"] }
+}
