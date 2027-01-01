@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 
 *.go text eol=lf
 *.mod text eol=lf
