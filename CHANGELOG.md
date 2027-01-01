@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- `skills/flowsentinel` is now also a Claude plugin: it ships the investigation
+  skill and starts the installed `mcp-flowsentinel` server.
+
 ## [0.3.6] - 2027-01-01
 
 ### Added

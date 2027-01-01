@@ -1,0 +1,14 @@
+{
+  "name": "flowsentinel",
+  "displayName": "FlowSentinel",
+  "version": "0.1.0",
+  "description": "Network investigation that names the process behind each connection and explains why a flow looks suspicious. Requires the mcp-flowsentinel binary.",
+  "author": {
+    "name": "ClementG91",
+    "url": "https://github.com/ClementG91"
+  },
+  "homepage": "https://github.com/ClementG91/MCP-FlowSentinel",
+  "repository": "https://github.com/ClementG91/MCP-FlowSentinel",
+  "license": "MIT",
+  "keywords": ["network", "security", "pcap", "incident-response"]
+}
